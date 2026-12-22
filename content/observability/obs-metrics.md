@@ -3,7 +3,7 @@ title: Metrics with Prometheus and Grafana
 minutes: 17
 summary: Collect numbers from orders-api, ask questions in PromQL and build a dashboard.
 quiz:
-  - q: "Why do you write rate(http_server_requests_seconds_count[5m]) and not the plain counter?"
+  - q: "Why do you write `rate(http_server_requests_seconds_count[5m])` and not the plain counter?"
     options:
       - A counter only grows, and rate shows how fast it grows per second
       - The counter is secret

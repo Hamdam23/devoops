@@ -17,6 +17,13 @@ quiz:
       - The orders table does not exist
       - Port 8080 is already used
     why: Refused means that nobody answered on that port. With a wrong password the database answers and says so. Error messages are precise, so read them word by word.
+  - q: "`docker run` says \"permission denied\" on your Linux laptop. What is the usual reason?"
+    options:
+      - Your user is not in the docker group
+      - The image does not exist
+      - Docker needs a paid account on Linux
+      - The container has no access to the internet
+    why: The docker command talks to the Docker service through a socket file that only root and the docker group may use. Add your user to the group, then log out and in again.
 ---
 
 You learn this by doing it, so you need a place where you can break things. Everything up to the Cloud module runs on your own machine and costs nothing.
