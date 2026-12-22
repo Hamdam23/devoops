@@ -161,7 +161,7 @@ export function CourseMap({ done, solved, here }: Props) {
           </>
         ) : (
           <>
-            <strong>{pointed ? lesson.title : `${done.size ? 'Next stop' : 'First stop'}: ${lesson.title}`}</strong> {lesson.summary}
+            <strong>{pointed ? lesson.title : `${here === modules[0].lessons[0].id ? 'First stop' : 'Next stop'}: ${lesson.title}`}</strong> {lesson.summary}
           </>
         )}
       </figcaption>
