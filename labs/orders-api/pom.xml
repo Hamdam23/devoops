@@ -10,7 +10,7 @@
         <relativePath/>
     </parent>
 
-    <groupId>dev.runbook</groupId>
+    <groupId>dev.devoops</groupId>
     <artifactId>orders-api</artifactId>
     <version>1.0.0</version>
     <description>The small service you take to production in the labs</description>

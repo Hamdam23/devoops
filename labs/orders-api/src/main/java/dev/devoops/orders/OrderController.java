@@ -1,4 +1,4 @@
-package dev.runbook.orders;
+package dev.devoops.orders;
 
 import jakarta.validation.Valid;
 import java.net.URI;

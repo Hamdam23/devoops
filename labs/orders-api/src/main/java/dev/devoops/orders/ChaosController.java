@@ -1,4 +1,4 @@
-package dev.runbook.orders;
+package dev.devoops.orders;
 
 import java.util.Map;
 import org.springframework.context.annotation.Profile;
