@@ -1,0 +1,15 @@
+# From this folder:  kubectl apply -k .
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: orders
+resources:
+  - namespace.yaml
+  - config.yaml
+  - postgres.yaml
+  - deployment.yaml
+  - service.yaml
+  - autoscaling.yaml
+images:
+  - name: orders-api
+    newName: orders-api
+    newTag: local

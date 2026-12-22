@@ -1,0 +1,30 @@
+# On a server this file goes to /etc/systemd/system/orders-api.service
+[Unit]
+Description=Orders API
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=orders
+Group=orders
+WorkingDirectory=/opt/orders-api
+EnvironmentFile=/etc/orders-api/env
+ExecStart=/usr/bin/java -XX:MaxRAMPercentage=60 -jar /opt/orders-api/orders-api.jar
+
+Restart=on-failure
+RestartSec=5
+
+# systemd sends SIGTERM, waits this long, then sends SIGKILL.
+TimeoutStopSec=30
+
+# The JVM exits with 143 after SIGTERM. That is a clean stop, not a failure.
+SuccessExitStatus=143
+
+# Limit what a hacked process could touch.
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

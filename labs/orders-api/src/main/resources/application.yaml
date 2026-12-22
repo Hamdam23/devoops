@@ -1,0 +1,40 @@
+# Every value that changes between environments comes from an environment variable.
+# The part after ":" is the default for local development.
+app:
+  version: ${APP_VERSION:dev}
+
+server:
+  port: ${PORT:8080}
+
+spring:
+  application:
+    name: orders-api
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/orders}
+    username: ${DB_USER:orders}
+    password: ${DB_PASSWORD:orders}
+    hikari:
+      maximum-pool-size: 10
+      connection-timeout: 3000
+  lifecycle:
+    timeout-per-shutdown-phase: 20s
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      group:
+        # Liveness must not check the database: a restart cannot fix a database that is down.
+        readiness:
+          include: readinessState,db
+  metrics:
+    tags:
+      application: orders-api
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true

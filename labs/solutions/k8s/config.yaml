@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: orders-api
+data:
+  DB_URL: jdbc:postgresql://postgres:5432/orders
+  DB_USER: orders
+---
+# For the local lab only. A real secret never goes into Git as plain text:
+# create it with a secret manager (see the lesson "Configuration and secrets").
+apiVersion: v1
+kind: Secret
+metadata:
+  name: orders-db
+type: Opaque
+stringData:
+  password: only-for-the-local-lab
