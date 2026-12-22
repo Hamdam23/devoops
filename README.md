@@ -2,6 +2,8 @@
 
 Learn DevOps from scratch as a backend engineer. You take one Spring Boot service from your laptop to production, step by step, and repair broken servers on the way.
 
+**Open the site: https://hamdam23.github.io/devoops/**
+
 - **48 lessons** in 10 modules: Linux, networking, Docker, CI/CD, cloud, Terraform, Kubernetes, observability and running production. Each one ends with a task and a short quiz.
 - **10 drills.** A server is broken, and you get a simulated terminal to find out why: full disk, 502 from nginx, OOMKilled pods and more. They run in the browser and need no installation.
 - **Review.** Quiz questions come back after 1, 3, 7, 16 and 35 days, so that you remember them.
