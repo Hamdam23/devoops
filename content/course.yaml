@@ -1,0 +1,55 @@
+# The order of modules and lessons. Each lesson is content/<module>/<lesson>.md
+modules:
+  - id: start
+    title: The big picture
+    outcome: You can explain every step between a commit and a running service, and you have a lab that works.
+    lessons: [what-devops-is, path-of-a-commit, lab-setup]
+
+  - id: linux
+    title: Linux
+    outcome: You can log in to a server you have never seen and find out what is wrong with it.
+    lessons: [linux-files, linux-processes, linux-text, linux-systemd, linux-bash, linux-ssh]
+    drills: [first-login, log-hunt, permission-denied, port-conflict, disk-full]
+
+  - id: networking
+    title: Networking
+    outcome: You can follow a request from a browser to your service and say at which step it breaks.
+    lessons: [net-ports, net-dns, net-tls, net-proxy]
+    drills: [bad-gateway]
+
+  - id: docker
+    title: Docker
+    outcome: You can package a Spring Boot service into a small, safe image and run it with its database.
+    lessons: [docker-images, docker-build, docker-data-networks, docker-compose, docker-production]
+    drills: [container-crash]
+
+  - id: cicd
+    title: CI/CD
+    outcome: Every push is tested, and every merge produces an image that you can deploy and roll back.
+    lessons: [cicd-idea, cicd-actions, cicd-images, cicd-secrets, cicd-deploy]
+
+  - id: cloud
+    title: Cloud
+    outcome: You can put a service and its database on AWS without opening them to the whole internet.
+    lessons: [cloud-model, cloud-iam, cloud-network, cloud-deploy]
+
+  - id: terraform
+    title: Terraform
+    outcome: You can create, change and delete infrastructure from code that your team reviews.
+    lessons: [tf-first, tf-state, tf-modules, tf-team]
+
+  - id: kubernetes
+    title: Kubernetes
+    outcome: You can run a service on Kubernetes, release new versions safely and debug it when it breaks.
+    lessons: [k8s-architecture, k8s-workloads, k8s-networking, k8s-config, k8s-health, k8s-debug, k8s-packaging]
+    drills: [bad-rollout, oom-killed, no-endpoints]
+
+  - id: observability
+    title: Observability
+    outcome: You know that users have a problem before they tell you, and you can find the cause.
+    lessons: [obs-signals, obs-logs, obs-metrics, obs-traces, obs-slo]
+
+  - id: production
+    title: Production
+    outcome: You can change a live system without downtime, recover from data loss and lead an incident.
+    lessons: [prod-migrations, prod-backups, prod-security, prod-incidents, prod-capstone]
