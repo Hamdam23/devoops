@@ -26,10 +26,10 @@ export interface Layout {
 /** Width of a row in steps between stations. Modules have a slightly bigger gap between them. */
 const units = (row: ModuleMeta[]) => row.reduce((n, m) => n + m.lessons.length - 1, 0) + (row.length - 1) * GAP
 
-/** Splits the modules into rows, so that the widest row is as short as possible. */
+/** Splits the modules into three or more rows, so that the widest row is as short as possible. */
 export function rows(all: ModuleMeta[], width: number): ModuleMeta[][] {
   const max = Math.max((width - 2 * SIDE) / STEP, ...all.map((m) => m.lessons.length - 1))
-  for (let count = 1; count < all.length; count++) {
+  for (let count = Math.min(3, all.length); count < all.length; count++) {
     let best: { widest: number; rows: ModuleMeta[][] } | undefined
     const split = (from: number, left: number, done: ModuleMeta[][], widest: number) => {
       if (left === 1) {

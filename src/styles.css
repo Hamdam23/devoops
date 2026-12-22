@@ -767,7 +767,6 @@ input[type='search'],
   font-size: 0.9375rem;
   line-height: 1.6;
   tab-size: 4;
-  white-space: pre !important;
 }
 
 .code pre code {
@@ -1150,12 +1149,12 @@ a:hover .drill-title {
   margin-bottom: 0.75rem;
 }
 
-.line {
+.terminal .line {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
 
-.line.err {
+.terminal .line.err {
   color: #ffb3a5;
 }
 

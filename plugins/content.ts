@@ -137,6 +137,7 @@ export const createLessonHighlighter = () => createHighlighter({ themes: [theme]
 const plain = (source: string) =>
   splitFrontmatter(source)
     .body.replace(/```\w*\n([\s\S]*?)```/g, '$1')
+    .replace(/^\s*(-|\d+\.) /gm, '')
     .replace(/[#>*_`|]|\[|\]\([^)]*\)/g, ' ')
     .replace(/\s+/g, ' ')
     .trim()

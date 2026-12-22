@@ -1,20 +1,14 @@
 import { useState } from 'react'
 import { ArrowIcon } from '../components/Icons'
 import { QuizQuestion } from '../components/Quiz'
-import { lessonById, loadLesson } from '../course'
-import { actions, dueCards, useProgress, type Progress } from '../progress'
+import { dueQuestions, isQuestion, lessonById, loadLesson } from '../course'
+import { actions, useProgress, type Progress } from '../progress'
 import { plural, useAsync } from '../util'
-
-/** Questions of lessons that no longer exist must not block the review. */
-const valid = (card: string) => {
-  const [lesson, n] = card.split('/')
-  return Number(n) < (lessonById.get(lesson)?.questions ?? 0)
-}
 
 export function Review() {
   const progress = useProgress()
   // The list is fixed at the start, so that it does not change while the learner answers.
-  const [queue] = useState(() => dueCards(progress).filter(valid).slice(0, 20))
+  const [queue] = useState(() => dueQuestions(progress).slice(0, 20))
   const [at, setAt] = useState(0)
   const [answered, setAnswered] = useState(false)
   const [right, setRight] = useState(0)
@@ -91,7 +85,7 @@ function Card({ card, round, onAnswer }: { card: string; round: number; onAnswer
 }
 
 function Nothing({ progress }: { progress: Progress }) {
-  const cards = Object.entries(progress.cards).filter(([id]) => valid(id))
+  const cards = Object.entries(progress.cards).filter(([id]) => isQuestion(id))
   if (!cards.length) {
     return (
       <>

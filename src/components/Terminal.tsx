@@ -48,7 +48,8 @@ export function Terminal({ shell, onChange, ref }: Props) {
   const run = () => {
     const prompt = shell.prompt
     const result = shell.run(value)
-    const output = result.chunks.filter((c) => c.text).map((c) => ({ ...c, text: shorten(c.text) }))
+    // Many programs write normal messages to stderr. Red is only for commands that failed.
+    const output = result.chunks.filter((c) => c.text).map((c) => ({ kind: result.code ? c.kind : ('out' as const), text: shorten(c.text) }))
     if (result.clear) setLines([])
     else show([{ kind: 'cmd', prompt, text: value }, ...output])
     setValue('')

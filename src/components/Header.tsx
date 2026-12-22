@@ -1,9 +1,10 @@
-import { dueCards, useProgress } from '../progress'
+import { dueQuestions } from '../course'
+import { useProgress } from '../progress'
 import type { Route } from '../router'
 import { SearchIcon } from './Icons'
 
 export function Header({ route, onSearch }: { route: Route; onSearch: () => void }) {
-  const due = dueCards(useProgress()).length
+  const due = dueQuestions(useProgress()).length
   const link = (href: string, text: React.ReactNode, active: boolean) => (
     <a href={href} aria-current={active ? 'page' : undefined}>
       {text}

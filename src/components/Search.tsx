@@ -26,7 +26,7 @@ export function search(entries: SearchEntry[], query: string): Hit[] {
       const score = words.reduce((n, w) => n + (title.includes(w) ? 20 : 0) + Math.min(10, text.split(w).length - 1), 0)
       const at = Math.max(0, text.indexOf(words.find((w) => text.includes(w)) ?? ''))
       const from = at < 40 ? 0 : e.text.indexOf(' ', at - 40) + 1
-      return [{ href: e.href, title: e.title, where: e.where, snippet: `${from ? '… ' : ''}${e.text.slice(from, from + 130)} …`, score }]
+      return [{ href: e.href, title: e.title, where: e.where, snippet: `${from ? '… ' : ''}${e.text.slice(from, from + 130).replace(/\s\S*$/, '')} …`, score }]
     })
     .sort((a, b) => b.score - a.score)
     .slice(0, 12)

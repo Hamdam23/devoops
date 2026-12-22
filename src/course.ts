@@ -1,5 +1,6 @@
 import course from 'virtual:course'
 import type { Lesson, LessonMeta, ModuleMeta } from '../plugins/content'
+import { dueCards, type Progress } from './progress'
 import { drills } from './sim/drills'
 
 export type { Lesson, LessonMeta, ModuleMeta, Question } from '../plugins/content'
@@ -10,6 +11,14 @@ export const lessonById = new Map(lessons.map((l) => [l.id, l]))
 export const moduleById = new Map(modules.map((m) => [m.id, m]))
 export const drillById = new Map(drills.map((d) => [d.id, d]))
 export { drills }
+
+/** Questions of lessons that no longer exist must not block the review. */
+export function isQuestion(card: string): boolean {
+  const [lesson, n] = card.split('/')
+  return Number(n) < (lessonById.get(lesson)?.questions ?? 0)
+}
+
+export const dueQuestions = (p: Progress) => dueCards(p).filter(isQuestion)
 
 const files = import.meta.glob<{ default: Lesson }>('../content/*/*.md')
 const cache = new Map<string, Promise<Lesson>>()
