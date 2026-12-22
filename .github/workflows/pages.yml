@@ -1,8 +1,7 @@
 name: Pages
 
-# Publishes the site on GitHub Pages. It runs only when you want it to:
-# create the repository variable DEPLOY_PAGES with the value "true", and
-# choose "GitHub Actions" under Settings, Pages, Source.
+# Publishes the site on GitHub Pages. It does nothing until Pages is switched on
+# under Settings, Pages, Source: GitHub Actions.
 on:
   push:
     branches: [main]
@@ -17,7 +16,7 @@ concurrency:
 
 jobs:
   deploy:
-    if: vars.DEPLOY_PAGES == 'true'
+    if: github.event.repository.has_pages || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

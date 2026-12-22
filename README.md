@@ -41,9 +41,9 @@ Then open http://localhost:8080.
 
 `dist/` contains only static files, so any web server can host it. For GitHub Pages:
 
-1. Open *Settings → Pages* and choose *GitHub Actions* as the source. For a private repository, GitHub asks for a paid plan. A public one is free.
-2. Open *Settings → Secrets and variables → Actions → Variables* and create `DEPLOY_PAGES` with the value `true`.
-3. Start the workflow *Pages* by hand, or push to `main`.
+1. Make the repository public under *Settings → General → Danger Zone*. For a private repository, GitHub Pages needs a paid plan.
+2. Open *Settings → Pages* and choose *GitHub Actions* as the source.
+3. Open *Actions → Pages* and select *Run workflow*. After that, every push to `main` updates the site.
 
 ## What is where
 
